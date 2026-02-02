@@ -1,0 +1,21 @@
+import 'dart:ui';
+
+Color primaryColor = const Color(0xFF01627B);
+Color secondaryColor = const Color(0xFFFAC900);
+Color textColor = const Color(0xFF212121);
+Color textColorSecondary = const Color(0xFF4E4F50);
+Color hintColor = const Color(0xFFA4A4A4);
+Color backgroundColor = const Color(0xFFF3F7F9);
+Color borderColor = const Color(0xFFF8EEEE);
+Color semiTransparent = const Color(0xFF000000);
+Color headingColor = const Color(0xFF00193A);
+Color chipUnselectedColor = const Color(0x8093C0CB);
+Color greenColor = const Color(0xFF89D058);
+Color errorColor = const Color(0xFFE17373);
+Color cardColorSecondary = const Color(0xFFEAEDEF);
+Color cardColorError = const Color(0xFFFFF5F5);
+Color cardBorderColorError = errorColor;
+Color deleteButtonColor = const Color(0xFFFFCBCB);
+Color deleteTextColor = const Color(0xFFF14336);
+Color editDeleteBatchSheetColor = const Color(0xFFDD7931);
+Color trashIconColor = const Color(0xFFEC4747);
