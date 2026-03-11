@@ -3,21 +3,7 @@ class ApiConstants {
   // ignore: unused_field
   static const String _uat = 'https://gradkouat.24livehost.com/wp-json/jwr$_apiVersion';
   // ignore: unused_field
-  static const String _dev = 'https://gradkodev.24livehost.com/wp-json/jwr$_apiVersion';
-  // ignore: unused_field
-  static const String _live = 'https://app.gradko.com/wp-json/jwr$_apiVersion';
   static const String baseUrl = _uat;
-
-/*   static const String privacyPolicyUrl =
-      //'https://gradkouat.24livehost.com/app-privacy-policy/';
-      'https://app.gradko.com/app-privacy-policy/';
-  static const String termsAndConditionsUrl =
-      //  'https://gradkouat.24livehost.com/app-terms-and-conditions/';
-      'https://app.gradko.com/app-terms-and-conditions/';
-  static const String aboutUrl =
-      //'https://gradkouat.24livehost.com/app-about/';
-      'https://app.gradko.com/app-about/'; */
-  static String samplingInstructionsUrl = 'https://www.gradko.com/environmental-resources/technical-resources/';
 
   static const String loginApi = 'login';
   static const String changePasswordApi = 'change-password';

@@ -5,28 +5,27 @@ import 'package:gradko_app/network/viewmodel/internet_status_provider.dart';
 import 'package:provider/provider.dart';
 
 class ConnectionValidator {
- Future<bool> check({required BuildContext context}) async {
-  final connectivityResults = await Connectivity().checkConnectivity();
+  Future<bool> check({required BuildContext context}) async {
+    final connectivityResults = await Connectivity().checkConnectivity();
 
-  // Make sure we have at least one result
-  if (connectivityResults.isEmpty) return false;
+    // Make sure we have at least one result
+    if (connectivityResults.isEmpty) return false;
 
-  // Access your provider safely (read only)
-  final quality = context.read<InternetStatusProvider>().quality;
+    // Access your provider safely (read only)
+    final quality = context.read<InternetStatusProvider>().quality;
 
-  // Check if any of the active connections are usable
-  final hasInternetConnection = connectivityResults.any((result) =>
-      result == ConnectivityResult.mobile ||
-      result == ConnectivityResult.wifi ||
-      result == ConnectivityResult.ethernet);
+    // Check if any of the active connections are usable
+    final hasInternetConnection = connectivityResults.any((result) =>
+        result == ConnectivityResult.mobile ||
+        result == ConnectivityResult.wifi ||
+        result == ConnectivityResult.ethernet);
 
-  if (hasInternetConnection) {
-    // Treat slow quality as offline for app operations
-    return quality != InternetQuality.slow;
+    if (hasInternetConnection) {
+      // Treat slow quality as offline for app operations
+      return quality != InternetQuality.slow;
+    }
+
+    // No valid connection type
+    return false;
   }
-
-  // No valid connection type
-  return false;
-}
-
 }

@@ -471,13 +471,6 @@ class _DashboardState extends State<Dashboard>
                                         },
                                       ),
                                     ),
-                                    /*    InkWell(
-                                      onTap: () async {
-                                        await launchInAppBrowser(ApiConstants.samplingInstructionsUrl, context);
-                                      },
-                                      child: ButtonPrimary(buttonTitle: StringConsts.samplingInstructions),
-                                    ), */
-                                    // spacing(height: dimen20)
                                   ],
                                 ),
                               ),

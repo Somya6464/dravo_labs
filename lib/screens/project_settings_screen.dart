@@ -38,8 +38,11 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
   void initState() {
     super.initState();
 
-    Future.microtask(() => Provider.of<BatchViewmodel>(context, listen: false).getBatches(widget.project.projectId ?? '0', context));
-    Future.microtask(() => Provider.of<LocationViewmodel>(context, listen: false).getLocations(widget.project.projectId ?? '0', context));
+    Future.microtask(() => Provider.of<BatchViewmodel>(context, listen: false)
+        .getBatches(widget.project.projectId ?? '0', context));
+    Future.microtask(() =>
+        Provider.of<LocationViewmodel>(context, listen: false)
+            .getLocations(widget.project.projectId ?? '0', context));
   }
 
   TubeViewmodel tubeViewmodel = TubeViewmodel();
@@ -71,15 +74,24 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
                               children: [
                                 Expanded(
                                     child: Text(widget.project.projectName!,
-                                        style:
-                                            TextStyle(fontFamily: FontFamily.openSans, color: textColor, fontSize: 22, fontWeight: FontWeight.bold))),
+                                        style: TextStyle(
+                                            fontFamily: FontFamily.openSans,
+                                            color: textColor,
+                                            fontSize: 22,
+                                            fontWeight: FontWeight.bold))),
                                 InkWell(
-                                    child: Text(StringConsts.edit, style: TextStyle(color: primaryColor, fontSize: 20, fontWeight: FontWeight.bold)),
+                                    child: Text(StringConsts.edit,
+                                        style: TextStyle(
+                                            color: primaryColor,
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold)),
                                     onTap: () {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => EditProjectScreen(project: widget.project),
+                                          builder: (context) =>
+                                              EditProjectScreen(
+                                                  project: widget.project),
                                         ),
                                       );
                                     })
@@ -87,17 +99,22 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
                             ),
                             Text(
                               StringConsts.batches,
-                              style: TextStyle(color: textColor, fontSize: 22, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  color: textColor,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold),
                             ),
                             spacing(height: 11),
                             InkWell(
-                              child: ButtonSecondary(buttonTitle: StringConsts.addNewBatch),
+                              child: ButtonSecondary(
+                                  buttonTitle: StringConsts.addNewBatch),
                               onTap: () {
                                 showModalBottomSheet(
                                     isScrollControlled: true,
                                     context: context,
                                     builder: (context) {
-                                      return AddBatchBottomSheet(project: widget.project);
+                                      return AddBatchBottomSheet(
+                                          project: widget.project);
                                     });
                               },
                             ),
@@ -106,32 +123,53 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
                               child: StreamBuilder<List<Batch>>(
                                 stream: viewmodel.projectsStream,
                                 builder: (context, snapshot) {
-                                  if (snapshot.connectionState == ConnectionState.waiting) {
-                                    return const Center(child: CircularProgressIndicator());
+                                  if (snapshot.connectionState ==
+                                      ConnectionState.waiting) {
+                                    return const Center(
+                                        child: CircularProgressIndicator());
                                   } else if (snapshot.hasError) {
-                                    return const Center(child: HeadingTextWidget(text: "Facing error while getting batches"));
-                                  } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                                    return const Center(child: InputHeadingWidget(text: "No Batches yet! Please add one"));
+                                    return const Center(
+                                        child: HeadingTextWidget(
+                                            text:
+                                                "Facing error while getting batches"));
+                                  } else if (!snapshot.hasData ||
+                                      snapshot.data!.isEmpty) {
+                                    return const Center(
+                                        child: InputHeadingWidget(
+                                            text:
+                                                "No Batches yet! Please add one"));
                                   } else {
                                     final batches = snapshot.data!;
-                                    batches.sort((a, b) => DateTime.parse(b.createdAt!).compareTo(DateTime.parse(a.createdAt!)));
+                                    batches.sort((a, b) =>
+                                        DateTime.parse(b.createdAt!).compareTo(
+                                            DateTime.parse(a.createdAt!)));
                                     return ListView.separated(
                                         padding: EdgeInsets.zero,
                                         itemCount: batches.length,
-                                        separatorBuilder: (context, index) => spacing(height: dimen12),
+                                        separatorBuilder: (context, index) =>
+                                            spacing(height: dimen12),
                                         itemBuilder: (context, index) {
                                           final batch = batches[index];
-                                          return batch.isDeleted != null && batch.isDeleted == true
+                                          return batch.isDeleted != null &&
+                                                  batch.isDeleted == true
                                               ? const SizedBox()
                                               : InkWell(
-                                                  child: MainListItem(title: batch.batchName, synced: batch.isSynced ?? false),
+                                                  child: MainListItem(
+                                                      title: batch.batchName,
+                                                      synced: batch.isSynced ??
+                                                          false),
                                                   onTap: () {
-                                                    viewmodel.addSelectedBatch(batch);
+                                                    viewmodel.addSelectedBatch(
+                                                        batch);
                                                     NavigationHelper.navigateTo(
                                                         context,
                                                         ChangeNotifierProvider(
-                                                            create: (_) => TubeViewmodel(),
-                                                            child: TubesScreen(project: widget.project, batch: batch)));
+                                                            create: (_) =>
+                                                                TubeViewmodel(),
+                                                            child: TubesScreen(
+                                                                project: widget
+                                                                    .project,
+                                                                batch: batch)));
                                                   },
                                                 );
                                         });
@@ -147,11 +185,17 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
                                   TextSpan(
                                       text: StringConsts.note,
                                       style: TextStyle(
-                                          fontFamily: FontFamily.openSans, color: textColor, fontSize: dimen14, fontWeight: FontWeight.bold)),
+                                          fontFamily: FontFamily.openSans,
+                                          color: textColor,
+                                          fontSize: dimen14,
+                                          fontWeight: FontWeight.bold)),
                                   TextSpan(
                                     text: StringConsts.cameraNoteDescription,
                                     style: TextStyle(
-                                        fontFamily: FontFamily.openSans, color: textColorSecondary, fontSize: dimen14, fontWeight: FontWeight.w500),
+                                        fontFamily: FontFamily.openSans,
+                                        color: textColorSecondary,
+                                        fontSize: dimen14,
+                                        fontWeight: FontWeight.w500),
                                   )
                                 ],
                               ),
@@ -164,16 +208,20 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => ChangeNotifierProvider(
+                                          builder: (context) =>
+                                              ChangeNotifierProvider(
                                                 create: (_) => TubeViewmodel(),
-                                                child: ScannerScreen(project: widget.project),
+                                                child: ScannerScreen(
+                                                    project: widget.project),
                                               )));
                                   // NavigationHelper.navigateTo(context,
                                   //     ScannerScreen(project: widget.project));
                                 },
                                 child: ButtonSecondary(
-                                  buttonTitle: StringConsts.addNewTubeCollectNewTube,
-                                  buttonIcon: 'assets/images/png_camera_icon.png',
+                                  buttonTitle:
+                                      StringConsts.addNewTubeCollectNewTube,
+                                  buttonIcon:
+                                      'assets/images/png_camera_icon.png',
                                 ),
                               ),
                             ),
